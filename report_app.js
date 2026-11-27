@@ -75,4 +75,73 @@ app.post("/doraemon/update/:number", (req, res) => {
   res.redirect('/doraemon');
 });
 
+// ===== ONE OK ROCKの楽曲 =====
+let songs = [
+  { id:1, title:"完全感覚Dreamer", album:"Niche Syndrome", year:2010 },
+  { id:2, title:"Wherever you are", album:"Niche Syndrome", year:2010 },
+  { id:3, title:"The Beginning", album:"人生×僕=", year:2013 },
+  { id:4, title:"Mighty Long Fall", album:"35xxxv", year:2015 },
+  { id:5, title:"We are", album:"Ambitions", year:2017 },
+  { id:6, title:"Stand Out Fit In", album:"Eye of the Storm", year:2019 },
+];
+
+// ===== ONE OK ROCKの楽曲のルーティング =====
+
+// 一覧（Read）
+app.get("/oneokrock", (req, res) => {
+  res.render('oneokrock', {data: songs} );
+});
+
+// 新規登録画面（Create）※/oneokrock/:number より前に書く
+app.get("/oneokrock/create", (req, res) => {
+  res.redirect('/public/oneokrock_new.html');
+});
+
+// 詳細表示（Read）
+app.get("/oneokrock/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = songs[ number ];
+  if( !detail ) return res.redirect('/oneokrock');   // 存在しない番号は一覧へ戻す
+  res.render('oneokrock_detail', {id: number, data: detail} );
+});
+
+// 削除処理（Delete）
+app.get("/oneokrock/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( songs[ number ] ) songs.splice( number, 1 );
+  res.redirect('/oneokrock');
+});
+
+// 新規登録処理（Create）
+app.post("/oneokrock", (req, res) => {
+  // 削除で番号が空いても重複しないよう，今あるidの最大値+1を新しいidにする
+  let id = 1;
+  for( let row of songs ) {
+    if( row.id >= id ) id = row.id + 1;
+  }
+  const title = req.body.title;
+  const album = req.body.album;
+  const year = Number( req.body.year );   // フォームの値は文字列なので数値に変換
+  songs.push( { id: id, title: title, album: album, year: year } );
+  res.redirect('/oneokrock');
+});
+
+// 編集画面（Update）
+app.get("/oneokrock/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = songs[ number ];
+  if( !detail ) return res.redirect('/oneokrock');
+  res.render('oneokrock_edit', {id: number, data: detail} );
+});
+
+// 更新処理（Update）
+app.post("/oneokrock/update/:number", (req, res) => {
+  const number = req.params.number;
+  if( !songs[ number ] ) return res.redirect('/oneokrock');
+  songs[ number ].title = req.body.title;
+  songs[ number ].album = req.body.album;
+  songs[ number ].year = Number( req.body.year );
+  res.redirect('/oneokrock');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
