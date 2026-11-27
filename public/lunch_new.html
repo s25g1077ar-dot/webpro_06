@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>今週のランチメニューの新規登録</title>
+</head>
+<body>
+  <h2>今週のランチメニューの新規登録</h2>
+  <form action="/lunch" method="POST">
+    <table border="1">
+      <tr><td>曜日</td><td><input type="text" name="day" required></td></tr>
+      <tr><td>メニュー名</td><td><input type="text" name="menu" required></td></tr>
+      <tr><td>価格（円）</td><td><input type="number" name="price" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <p><a href="/lunch">一覧に戻る</a></p>
+</body>
+</html>

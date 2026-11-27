@@ -144,4 +144,72 @@ app.post("/oneokrock/update/:number", (req, res) => {
   res.redirect('/oneokrock');
 });
 
+// ===== 今週のランチメニュー =====
+let lunches = [
+  { id:1, day:"月曜日", menu:"カレーライス", price:450 },
+  { id:2, day:"火曜日", menu:"唐揚げ定食", price:550 },
+  { id:3, day:"水曜日", menu:"醤油ラーメン", price:480 },
+  { id:4, day:"木曜日", menu:"親子丼", price:500 },
+  { id:5, day:"金曜日", menu:"ハンバーグ定食", price:600 },
+];
+
+// ===== 今週のランチメニューのルーティング =====
+
+// 一覧（Read）
+app.get("/lunch", (req, res) => {
+  res.render('lunch', {data: lunches} );
+});
+
+// 新規登録画面（Create）※/lunch/:number より前に書く
+app.get("/lunch/create", (req, res) => {
+  res.redirect('/public/lunch_new.html');
+});
+
+// 詳細表示（Read）
+app.get("/lunch/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = lunches[ number ];
+  if( !detail ) return res.redirect('/lunch');   // 存在しない番号は一覧へ戻す
+  res.render('lunch_detail', {id: number, data: detail} );
+});
+
+// 削除処理（Delete）
+app.get("/lunch/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( lunches[ number ] ) lunches.splice( number, 1 );
+  res.redirect('/lunch');
+});
+
+// 新規登録処理（Create）
+app.post("/lunch", (req, res) => {
+  // 削除で番号が空いても重複しないよう，今あるidの最大値+1を新しいidにする
+  let id = 1;
+  for( let row of lunches ) {
+    if( row.id >= id ) id = row.id + 1;
+  }
+  const day = req.body.day;
+  const menu = req.body.menu;
+  const price = Number( req.body.price );   // フォームの値は文字列なので数値に変換
+  lunches.push( { id: id, day: day, menu: menu, price: price } );
+  res.redirect('/lunch');
+});
+
+// 編集画面（Update）
+app.get("/lunch/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = lunches[ number ];
+  if( !detail ) return res.redirect('/lunch');
+  res.render('lunch_edit', {id: number, data: detail} );
+});
+
+// 更新処理（Update）
+app.post("/lunch/update/:number", (req, res) => {
+  const number = req.params.number;
+  if( !lunches[ number ] ) return res.redirect('/lunch');
+  lunches[ number ].day = req.body.day;
+  lunches[ number ].menu = req.body.menu;
+  lunches[ number ].price = Number( req.body.price );
+  res.redirect('/lunch');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

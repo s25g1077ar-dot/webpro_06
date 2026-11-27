@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.menu %>の編集</title>
+</head>
+<body>
+  <h2><%= data.menu %>の編集</h2>
+  <form action="/lunch/update/<%= id %>" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>曜日</td><td><input type="text" name="day" value="<%= data.day %>" required></td></tr>
+      <tr><td>メニュー名</td><td><input type="text" name="menu" value="<%= data.menu %>" required></td></tr>
+      <tr><td>価格（円）</td><td><input type="number" name="price" value="<%= data.price %>" required></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <p><a href="/lunch/<%= id %>">詳細に戻る</a> <a href="/lunch">一覧に戻る</a></p>
+</body>
+</html>
