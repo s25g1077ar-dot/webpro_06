@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ドラえもんの秘密道具の新規登録</title>
+</head>
+<body>
+  <h2>ドラえもんの秘密道具の新規登録</h2>
+  <form action="/doraemon" method="POST">
+    <table border="1">
+      <tr><td>道具名</td><td><input type="text" name="name" required></td></tr>
+      <tr><td>効果・説明</td><td><input type="text" name="description" required></td></tr>
+      <tr><td>参考価格</td><td><input type="text" name="price"></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <p><a href="/doraemon">一覧に戻る</a></p>
+</body>
+</html>

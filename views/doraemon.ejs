@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ドラえもんの秘密道具一覧</title>
+</head>
+<body>
+  <h2>ドラえもんの秘密道具一覧</h2>
+  <table border="1">
+    <tr><th>ID</th><th>道具名</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><a href="/doraemon/<%= number %>"><%= row.name %></a></td>
+      </tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <p><a href="/doraemon/create">新しい道具を追加</a></p>
+</body>
+</html>

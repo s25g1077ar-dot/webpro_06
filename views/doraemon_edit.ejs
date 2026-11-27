@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/doraemon/update/<%= id %>" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>道具名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>効果・説明</td><td><input type="text" name="description" value="<%= data.description %>" required></td></tr>
+      <tr><td>参考価格</td><td><input type="text" name="price" value="<%= data.price %>"></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <p><a href="/doraemon/<%= id %>">詳細に戻る</a> <a href="/doraemon">一覧に戻る</a></p>
+</body>
+</html>
