@@ -9,18 +9,29 @@ app.use(express.urlencoded({ extended: true }));
 
 // ===== ドラえもんの秘密道具 =====
 let tools = [
-  { id:1, name:"どこでもドア", description:"行きたい場所を思い浮かべて開けると，その場所につながるドア", price:"不明" },
-  { id:2, name:"タケコプター", description:"頭につけると空を自由に飛べる道具", price:"不明" },
-  { id:3, name:"ほんやくコンニャク", description:"食べるとどんな言葉でも話せて理解できるようになる", price:"不明" },
-  { id:4, name:"スモールライト", description:"光を当てたものを小さくするライト", price:"不明" },
-  { id:5, name:"タイムふろしき", description:"包んだものの時間を進めたり戻したりできるふろしき", price:"不明" },
+  { id:1, name:"どこでもドア", description:"行きたい場所を思い浮かべて開けると，その場所につながるドア", price:"5000円" },
+  { id:2, name:"タケコプター", description:"頭につけると空を自由に飛べる道具", price:"1000円" },
+  { id:3, name:"ほんやくコンニャク", description:"食べるとどんな言葉でも話せて理解できるようになる", price:"500円" },
+  { id:4, name:"スモールライト", description:"光を当てたものを小さくするライト", price:"1000円" },
+  { id:5, name:"タイムふろしき", description:"包んだものの時間を進めたり戻したりできるふろしき", price:"5000円" },
 ];
 
 // ===== ドラえもんの秘密道具のルーティング =====
 
-// 一覧（Read）
+// 一覧（Read）と検索
 app.get("/doraemon", (req, res) => {
-  res.render('doraemon', {data: tools} );
+  let keyword = req.query.price;      // 検索欄に入力された参考価格
+  if( keyword == undefined ) keyword = "";
+  let result = [];
+  let number = 0;
+  for( let row of tools ) {
+    // 検索欄が空ならすべて，入力があれば参考価格が一致するものだけを選ぶ
+    if( keyword == "" || row.price == keyword ) {
+      result.push( { number: number, row: row } );   // 元の配列の番号も一緒に記録する
+    }
+    number += 1;
+  }
+  res.render('doraemon', {data: result, keyword: keyword} );
 });
 
 // 新規登録画面（Create）※/doraemon/:number より前に書く
