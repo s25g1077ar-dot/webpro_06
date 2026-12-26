@@ -98,9 +98,20 @@ let songs = [
 
 // ===== ONE OK ROCKの楽曲のルーティング =====
 
-// 一覧（Read）
+// 一覧（Read）と検索
 app.get("/oneokrock", (req, res) => {
-  res.render('oneokrock', {data: songs} );
+  let keyword = req.query.album;      // 検索欄に入力されたアルバム名
+  if( keyword == undefined ) keyword = "";
+  let result = [];
+  let number = 0;
+  for( let row of songs ) {
+    // 検索欄が空ならすべて，入力があればアルバム名が一致するものだけを選ぶ
+    if( keyword == "" || row.album == keyword ) {
+      result.push( { number: number, row: row } );   // 元の配列の番号も一緒に記録する
+    }
+    number += 1;
+  }
+  res.render('oneokrock', {data: result, keyword: keyword} );
 });
 
 // 新規登録画面（Create）※/oneokrock/:number より前に書く

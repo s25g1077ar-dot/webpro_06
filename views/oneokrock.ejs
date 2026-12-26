@@ -6,17 +6,23 @@
 </head>
 <body>
   <h2>ONE OK ROCKの楽曲一覧</h2>
+  <form action="/oneokrock" method="GET">
+    収録アルバムで検索：<input type="text" name="album" value="<%= keyword %>">
+    <input type="submit" value="検索">
+    <a href="/oneokrock">すべて表示</a>
+  </form>
   <table border="1">
     <tr><th>ID</th><th>曲名</th></tr>
-    <% let number = 0 %>
-    <% for( let row of data ) { %>
+    <% for( let item of data ) { %>
       <tr>
-        <td><%= row.id %></td>
-        <td><a href="/oneokrock/<%= number %>"><%= row.title %></a></td>
+        <td><%= item.row.id %></td>
+        <td><a href="/oneokrock/<%= item.number %>"><%= item.row.title %></a></td>
       </tr>
-      <% number += 1 %>
     <% } %>
   </table>
+  <% if( data.length == 0 ) { %>
+    <p>該当する楽曲はありません．</p>
+  <% } %>
   <p><a href="/oneokrock/create">新しい楽曲を追加</a></p>
 </body>
 </html>
