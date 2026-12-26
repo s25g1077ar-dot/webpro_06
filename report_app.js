@@ -177,9 +177,20 @@ let lunches = [
 
 // ===== 今週のランチメニューのルーティング =====
 
-// 一覧（Read）
+// 一覧（Read）と検索
 app.get("/lunch", (req, res) => {
-  res.render('lunch', {data: lunches} );
+  let keyword = req.query.day;      // 検索欄に入力された曜日
+  if( keyword == undefined ) keyword = "";
+  let result = [];
+  let number = 0;
+  for( let row of lunches ) {
+    // 検索欄が空ならすべて，入力があれば曜日が一致するものだけを選ぶ
+    if( keyword == "" || row.day == keyword ) {
+      result.push( { number: number, row: row } );   // 元の配列の番号も一緒に記録する
+    }
+    number += 1;
+  }
+  res.render('lunch', {data: result, keyword: keyword} );
 });
 
 // 新規登録画面（Create）※/lunch/:number より前に書く

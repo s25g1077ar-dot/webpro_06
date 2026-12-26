@@ -6,18 +6,24 @@
 </head>
 <body>
   <h2>今週のランチメニュー一覧</h2>
+  <form action="/lunch" method="GET">
+    曜日で検索：<input type="text" name="day" value="<%= keyword %>">
+    <input type="submit" value="検索">
+    <a href="/lunch">すべて表示</a>
+  </form>
   <table border="1">
     <tr><th>ID</th><th>曜日</th><th>メニュー名</th></tr>
-    <% let number = 0 %>
-    <% for( let row of data ) { %>
+    <% for( let item of data ) { %>
       <tr>
-        <td><%= row.id %></td>
-        <td><%= row.day %></td>
-        <td><a href="/lunch/<%= number %>"><%= row.menu %></a></td>
+        <td><%= item.row.id %></td>
+        <td><%= item.row.day %></td>
+        <td><a href="/lunch/<%= item.number %>"><%= item.row.menu %></a></td>
       </tr>
-      <% number += 1 %>
     <% } %>
   </table>
+  <% if( data.length == 0 ) { %>
+    <p>該当するメニューはありません．</p>
+  <% } %>
   <p><a href="/lunch/create">新しいメニューを追加</a></p>
 </body>
 </html>
